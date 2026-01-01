@@ -1,0 +1,57 @@
+version: '3.9'
+
+services:
+  car-service:
+    build:
+      context: ../car
+      dockerfile: Dockerfile
+    ports:
+      - "8081:8081"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - microservice-network
+    depends_on:
+      - eureka-server
+
+  client-service:
+    build:
+      context: ../client
+      dockerfile: Dockerfile
+    ports:
+      - "8082:8082"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - microservice-network
+    depends_on:
+      - eureka-server
+
+  gateway-service:
+    build:
+      context: ../gateway
+      dockerfile: Dockerfile
+    ports:
+      - "8888:8888"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - microservice-network
+    depends_on:
+      - eureka-server
+
+  eureka-server:
+    build:
+      context: ../server_eureka
+      dockerfile: Dockerfile
+    ports:
+      - "8761:8761"
+    environment:
+      - SPRING_PROFILES_ACTIVE=docker
+    networks:
+      - microservice-network
+
+networks:
+  microservice-network:
+    driver: bridge
+
